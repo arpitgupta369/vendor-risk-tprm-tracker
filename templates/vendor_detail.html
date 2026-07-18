@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{{ vendor.name }} - TPRM Tracker{% endblock %}
+{% block content %}
+  <p><a href="{{ url_for('dashboard') }}" style="color:var(--muted)">&larr; Back to dashboard</a></p>
+  <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+    <h2 style="margin:0">{{ vendor.name }}</h2>
+    <span class="badge {{ vendor.tier | tier_class }}">{{ vendor.tier }}</span>
+    <span style="color:var(--muted)">Risk score {{ vendor.risk_score }} / 100</span>
+  </div>
+
+  <div class="bar" style="margin:12px 0 20px">
+    <span style="width:{{ vendor.risk_score }}%;
+      background:var({{ '--crit' if vendor.tier=='Critical' else '--high' if vendor.tier=='High' else '--med' if vendor.tier=='Medium' else '--low' }})"></span>
+  </div>
+
+  <div class="cards">
+    <div class="card"><div class="l">Category</div><div>{{ vendor.category or '-' }}</div></div>
+    <div class="card"><div class="l">Contact</div><div>{{ vendor.contact_email or '-' }}</div></div>
+    <div class="card"><div class="l">Last review</div><div>{{ vendor.last_review_date }}</div></div>
+    <div class="card"><div class="l">Review due</div><div>{{ vendor.review_due_date }}</div></div>
+  </div>
+
+  {% if vendor.description %}<p>{{ vendor.description }}</p>{% endif %}
+
+  <h3>Questionnaire responses</h3>
+  <table>
+    <thead><tr><th>Question</th><th>Answer</th><th>Weight</th><th>Risk value</th></tr></thead>
+    <tbody>
+    {% for a in answer_view %}
+      <tr>
+        <td>{{ a.text }}</td>
+        <td>{{ a.label }}</td>
+        <td>{{ a.weight }}</td>
+        <td>{{ a.value }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+
+  <div style="margin-top:20px">
+    <a class="btn" href="{{ url_for('edit_vendor', vid=vendor.id) }}">Edit</a>
+    <form class="inline" method="post" action="{{ url_for('remove_vendor', vid=vendor.id) }}"
+          onsubmit="return confirm('Delete this vendor?')">
+      <button class="btn danger" type="submit">Delete</button>
+    </form>
+  </div>
+{% endblock %}

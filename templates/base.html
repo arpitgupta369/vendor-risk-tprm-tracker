@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}TPRM Tracker{% endblock %}</title>
+  <style>
+    :root {
+      --bg: #0f1720; --panel: #172230; --ink: #e7edf5; --muted: #9fb0c3;
+      --line: #24384d; --accent: #3b82f6;
+      --crit: #ef4444; --high: #f97316; --med: #eab308; --low: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, Segoe UI, Roboto, sans-serif;
+           background: var(--bg); color: var(--ink); }
+    header { background: var(--panel); border-bottom: 1px solid var(--line);
+             padding: 14px 24px; display: flex; align-items: center; gap: 16px; }
+    header h1 { font-size: 18px; margin: 0; }
+    header a { color: var(--muted); text-decoration: none; font-size: 14px; }
+    header a:hover { color: var(--ink); }
+    main { max-width: 1040px; margin: 0 auto; padding: 24px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+             gap: 14px; margin-bottom: 24px; }
+    .card { background: var(--panel); border: 1px solid var(--line);
+            border-radius: 10px; padding: 16px; }
+    .card .n { font-size: 28px; font-weight: 700; }
+    .card .l { color: var(--muted); font-size: 13px; text-transform: uppercase;
+               letter-spacing: .04em; }
+    table { width: 100%; border-collapse: collapse; background: var(--panel);
+            border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line);
+             font-size: 14px; }
+    th { color: var(--muted); font-weight: 600; text-transform: uppercase;
+         font-size: 12px; letter-spacing: .04em; }
+    tr:last-child td { border-bottom: none; }
+    a.vname { color: var(--ink); font-weight: 600; text-decoration: none; }
+    a.vname:hover { color: var(--accent); }
+    .badge { display: inline-block; padding: 2px 10px; border-radius: 999px;
+             font-size: 12px; font-weight: 700; color: #0b1220; }
+    .badge.crit { background: var(--crit); color: #fff; }
+    .badge.high { background: var(--high); }
+    .badge.med  { background: var(--med); }
+    .badge.low  { background: var(--low); }
+    .overdue { color: var(--crit); font-weight: 600; }
+    .btn { display: inline-block; background: var(--accent); color: #fff;
+           padding: 8px 14px; border-radius: 8px; text-decoration: none;
+           font-size: 14px; border: none; cursor: pointer; }
+    .btn.secondary { background: transparent; border: 1px solid var(--line);
+                     color: var(--ink); }
+    .btn.danger { background: var(--crit); }
+    form.inline { display: inline; }
+    label { display: block; margin: 12px 0 4px; font-size: 14px; color: var(--muted); }
+    input, select, textarea { width: 100%; padding: 8px 10px; border-radius: 8px;
+      border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+      font-size: 14px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .q { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 8px; }
+    .q .w { color: var(--muted); font-size: 12px; }
+    .bar { height: 8px; background: var(--line); border-radius: 999px; overflow: hidden; }
+    .bar > span { display: block; height: 100%; }
+    footer { color: var(--muted); font-size: 13px; text-align: center;
+             padding: 24px; }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>TPRM Tracker</h1>
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('new_vendor') }}">+ Add vendor</a>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer>
+    Vendor / Third-Party Risk Management Tracker &middot;
+    Built by <a href="https://github.com/arpitgupta369">Arpit Gupta</a>
+  </footer>
+</body>
+</html>

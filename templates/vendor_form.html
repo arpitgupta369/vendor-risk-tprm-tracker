@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if vendor else 'New' }} vendor - TPRM Tracker{% endblock %}
+{% block content %}
+  <h2>{{ 'Edit vendor' if vendor else 'Add vendor' }}</h2>
+  <form method="post" action="{{ action }}">
+    <div class="row">
+      <div>
+        <label>Vendor name *</label>
+        <input name="name" required value="{{ vendor.name if vendor else '' }}">
+      </div>
+      <div>
+        <label>Category</label>
+        <input name="category" value="{{ vendor.category if vendor else '' }}">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>Contact email</label>
+        <input name="contact_email" type="email" value="{{ vendor.contact_email if vendor else '' }}">
+      </div>
+      <div>
+        <label>Last review date</label>
+        <input name="last_review_date" type="date" value="{{ vendor.last_review_date if vendor else '' }}">
+      </div>
+    </div>
+    <label>Description</label>
+    <textarea name="description" rows="2">{{ vendor.description if vendor else '' }}</textarea>
+
+    <h3 style="margin-top:24px">Security questionnaire</h3>
+    <p style="color:var(--muted);font-size:13px">
+      Each answer contributes a weighted risk value; the score and tier are computed on save.
+    </p>
+    {% for q in questionnaire %}
+      <div class="q">
+        <label>{{ q.text }} <span class="w">(weight {{ q.weight }})</span></label>
+        <select name="{{ q.id }}">
+          {% for label, val in q.options %}
+            <option value="{{ val }}"
+              {% if vendor and vendor.answers.get(q.id) == val %}selected{% endif %}>
+              {{ label }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+    {% endfor %}
+
+    <div style="margin-top:20px">
+      <button class="btn" type="submit">{{ 'Save changes' if vendor else 'Create vendor' }}</button>
+      <a class="btn secondary" href="{{ url_for('dashboard') }}">Cancel</a>
+    </div>
+  </form>
+{% endblock %}

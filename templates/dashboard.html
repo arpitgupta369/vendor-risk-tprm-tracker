@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - TPRM Tracker{% endblock %}
+{% block content %}
+  <div class="cards">
+    <div class="card"><div class="n">{{ stats.total }}</div><div class="l">Vendors</div></div>
+    <div class="card"><div class="n">{{ stats.avg_score }}</div><div class="l">Avg risk score</div></div>
+    <div class="card"><div class="n" style="color:var(--crit)">{{ stats.by_tier.Critical }}</div><div class="l">Critical</div></div>
+    <div class="card"><div class="n" style="color:var(--high)">{{ stats.by_tier.High }}</div><div class="l">High</div></div>
+    <div class="card"><div class="n" style="color:var(--crit)">{{ stats.overdue }}</div><div class="l">Reviews overdue</div></div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Vendor</th><th>Category</th><th>Score</th><th>Tier</th>
+        <th>Last review</th><th>Review due</th><th></th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for v in vendors %}
+      <tr>
+        <td><a class="vname" href="{{ url_for('vendor_detail', vid=v.id) }}">{{ v.name }}</a></td>
+        <td>{{ v.category }}</td>
+        <td>{{ v.risk_score }}</td>
+        <td><span class="badge {{ v.tier | tier_class }}">{{ v.tier }}</span></td>
+        <td>{{ v.last_review_date }}</td>
+        <td class="{{ 'overdue' if v.review_due_date < today else '' }}">
+          {{ v.review_due_date }}{{ ' (overdue)' if v.review_due_date < today else '' }}
+        </td>
+        <td><a class="btn secondary" href="{{ url_for('edit_vendor', vid=v.id) }}">Edit</a></td>
+      </tr>
+    {% else %}
+      <tr><td colspan="7">No vendors yet. Run <code>python seed.py</code> or add one.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
